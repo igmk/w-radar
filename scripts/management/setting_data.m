@@ -37,7 +37,7 @@ else
         if i == data.no_chirp_seq
             r_idx = data.range_offsets(i):specsize(2);
         else
-            r_idx = data.range_offsets(i):data.range_offsets(i+1);
+            r_idx = data.range_offsets(i):data.range_offsets(i+1)-1;
         end            
         data.VNoisePow_mean(:,r_idx) = data.VNoisePow_mean(:,r_idx)./single(data.DoppLen(i));
         if data.DualPol > 0                
@@ -71,7 +71,7 @@ if ~data.AntiAlias
         if ii == data.no_chirp_seq
             r_idx = data.range_offsets(ii):specsize(2);
         else
-            r_idx = data.range_offsets(ii):data.range_offsets(ii+1);
+            r_idx = data.range_offsets(ii):data.range_offsets(ii+1)-1;
         end
         data.MinVel(:,r_idx) = data.velocity(ii,1);
     end
@@ -102,7 +102,11 @@ data.ChirpIntTime = ChirpIntegrationTimes(data.DoppMax, data.freq, data.SeqAvg);
 
 % set -999 values to NaN
 data = fill2nan_struct(data,-999); 
-    
+
+if isfield(data, 'radarsw')
+    data.radarsw = string(data.radarsw);
+    data.radarsw = insertAfter(data.radarsw, strlength(data.radarsw)-2, '.');
+end
 
 % separate blower and heater flags 
 data.blower = NaN(size(data.status));

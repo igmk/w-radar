@@ -288,7 +288,7 @@ spectra the noise floor is calculated by Hidebrand-Sekhon, 1974.
 - Checking aliasing for polarimetric radar configuration. Check is not done for 
   the cross polar spectrum.
 - If no dealiasing is found the moments are calculated from the spectra and the 
-  program continuous with the next spectrogram.
+  program continues with the next spectrogram.
           
 ### iii) Identify cloud layers
 
